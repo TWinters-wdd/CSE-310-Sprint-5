@@ -31,7 +31,7 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/19/2026|   IM   |W3Schools Tutorial. Created basic HTML/CSS of Notes App.   |    01:05    |
 |11/20/2026|   TP   |Continued working on team project                          |    01:00    |
 |11/23/2026|   IM   |Continued Working on w3schools tutorial.                   |    00:54    |
-|          |        |                                                           |             |
+|11/27/2026|   IM   |Added Error Handling to TypeScript Notes Application.      |    02:08    |
 |          |        |                                                           |             |
 |          |        |                                                           |             |
 
