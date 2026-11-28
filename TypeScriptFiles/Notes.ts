@@ -1,8 +1,5 @@
-interface Note {
-    id: number;
-    title: string;
-    body: string;
-}
+import { Note } from "./Note.js";
+import { NoteEditor } from "./NoteEditor.js";
 
 const notes: Note[] = [];
 let nextNoteId = 1;
@@ -11,23 +8,19 @@ let activeNoteId: number | null = null;
 const newNoteBtn = document.querySelector<HTMLButtonElement>("#newNoteBtn");
 const noteList = document.querySelector<HTMLElement>("#noteList");
 const noNotesDefault = document.querySelector<HTMLElement>("#noNotesDefault");
-const noteEditor = document.querySelector<HTMLElement>("#noteEditor");
+const noteEditorPanel = document.querySelector<HTMLElement>("#noteEditor");
 const noteTitle = document.querySelector<HTMLInputElement>("#noteTitle");
 const noteBody = document.querySelector<HTMLTextAreaElement>("#noteBody");
 
 function createNewNote(): void {
-    const newNote: Note = {
-        id: nextNoteId,
-        title: "Untitled Note",
-        body: ""
-    };
+    const newNote: Note = new Note(nextNoteId);
 
     nextNoteId++;
 
     notes.unshift(newNote);
     activeNoteId = newNote.id;
 
-    noteEditor?.classList.remove("hidden");
+    noteEditorPanel?.classList.remove("hidden");
 
     renderNoteList();
     loadActiveNote();

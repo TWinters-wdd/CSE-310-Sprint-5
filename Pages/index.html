@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Talmage Winters">
     <link rel="stylesheet" href="../Styles/style.css">
-    <script src="../TypeScriptFiles/Notes.js" defer></script>
+    <script
+        type="module"
+        src="../TypeScriptFiles/Notes.js"></script>
     <title>TypeScript Note Program</title>
 </head>
 <body id="contentContainer">
@@ -22,6 +24,34 @@
         </aside>
 
         <section id="noteEditor" class="hidden">
+            <div id="editorToolbar" role="toolbar">
+                <label class="toolbarControl">
+                    <span>Font</span>
+                    <select id="fontFamily">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+                </label>
+
+                <label class="toolbarControl">
+                    <span>Size</span>
+                    <select id="fontSize">
+                        <option value="12">12px</option>
+                        <option value="16" selected>16px</option>
+                        <option value="20">20px</option>
+                        <option value="24">24px</option>
+                        <option value="32">32px</option>
+                    </select>
+                </label>
+
+                <label class="toolbarControl">
+                    <span>Color</span>
+                    <input id="fontColor" type="color" value="#000000">
+                </label>
+            </div>
+
             <input
                 id="noteTitle"
                 type="text"

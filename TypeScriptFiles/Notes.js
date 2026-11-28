@@ -1,24 +1,20 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
+import { Note } from "./Note.js";
+import { NoteEditor } from "./NoteEditor.js";
 const notes = [];
 let nextNoteId = 1;
 let activeNoteId = null;
 const newNoteBtn = document.querySelector("#newNoteBtn");
 const noteList = document.querySelector("#noteList");
 const noNotesDefault = document.querySelector("#noNotesDefault");
-const noteEditor = document.querySelector("#noteEditor");
+const noteEditorPanel = document.querySelector("#noteEditor");
 const noteTitle = document.querySelector("#noteTitle");
 const noteBody = document.querySelector("#noteBody");
 function createNewNote() {
-    const newNote = {
-        id: nextNoteId,
-        title: "Untitled Note",
-        body: ""
-    };
+    const newNote = new Note(nextNoteId);
     nextNoteId++;
     notes.unshift(newNote);
     activeNoteId = newNote.id;
-    noteEditor?.classList.remove("hidden");
+    noteEditorPanel?.classList.remove("hidden");
     renderNoteList();
     loadActiveNote();
     noteTitle?.focus();

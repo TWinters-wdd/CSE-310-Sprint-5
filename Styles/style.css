@@ -48,6 +48,35 @@ footer {
     overflow-y: auto;
 }
 
+#editorToolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    background-color: #F3F3F3;
+    border-bottom: 1px solid lightgray;
+}
+
+.toolbarControl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toolbarControl select {
+    min-width: 120px;
+    padding: 5px;
+}
+
+#fontColor {
+    width: 42px;
+    height: 32px;
+    padding: 2px;
+    cursor: pointer;
+}
+
 #noteEditor {
     display: flex;
     flex-direction: column;

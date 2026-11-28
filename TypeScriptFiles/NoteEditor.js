@@ -1,0 +1,77 @@
+import { Note } from "./Note.js";
+export class NoteEditor {
+    titleInput;
+    bodyInput;
+    fontFamilySelect;
+    fontSizeSelect;
+    fontColorInput;
+    onNoteChanged;
+    currentNote = null;
+    constructor(titleInput, bodyInput, fontFamilySelect, fontSizeSelect, fontColorInput, onNoteChanged) {
+        this.titleInput = titleInput;
+        this.bodyInput = bodyInput;
+        this.fontFamilySelect = fontFamilySelect;
+        this.fontSizeSelect = fontSizeSelect;
+        this.fontColorInput = fontColorInput;
+        this.onNoteChanged = onNoteChanged;
+        this.attachEventListeners();
+    }
+    openNote(note) {
+        this.currentNote = note;
+        this.titleInput.value = note.title;
+        this.bodyInput.value = note.body;
+        this.fontFamilySelect.value = note.fontFamily;
+        this.fontSizeSelect.value = String(note.fontSize);
+        this.fontColorInput.value = note.fontColor;
+        this.applyFormatting();
+    }
+    applyFormatting() {
+        if (!this.currentNote) {
+            return;
+        }
+        this.bodyInput.style.fontFamily = this.currentNote.fontFamily;
+        this.bodyInput.style.fontSize = `${this.currentNote.fontSize}px`;
+        this.bodyInput.style.color = this.currentNote.fontColor;
+    }
+    attachEventListeners() {
+        this.titleInput.addEventListener("input", () => {
+            if (!this.currentNote) {
+                return;
+            }
+            this.currentNote.title = this.titleInput.value;
+            this.onNoteChanged();
+        });
+        this.bodyInput.addEventListener("input", () => {
+            if (!this.currentNote) {
+                return;
+            }
+            this.currentNote.body = this.bodyInput.value;
+            this.onNoteChanged();
+        });
+        this.fontFamilySelect.addEventListener("change", () => {
+            if (!this.currentNote) {
+                return;
+            }
+            this.currentNote.fontFamily = this.fontFamilySelect.value;
+            this.applyFormatting();
+            this.onNoteChanged();
+        });
+        this.fontSizeSelect.addEventListener("change", () => {
+            if (!this.currentNote) {
+                return;
+            }
+            this.currentNote.fontSize = Number(this.fontSizeSelect.value);
+            this.applyFormatting();
+            this.onNoteChanged();
+        });
+        this.fontColorInput.addEventListener("input", () => {
+            if (!this.currentNote) {
+                return;
+            }
+            this.currentNote.fontColor = this.fontColorInput.value;
+            this.applyFormatting();
+            this.onNoteChanged();
+        });
+    }
+}
+//# sourceMappingURL=NoteEditor.js.map
