@@ -1,5 +1,18 @@
 import { Note } from "./Note.js";
 
+type FontOption = [
+    displayName: string,
+    cssValue: string
+];
+
+const fontOptions: FontOption[] = [
+    ["Arial", "Arial"],
+    ["Georgia", "Georgia"],
+    ["Verdana", "Verdana"],
+    ["Courier New", "Courier New"]
+];
+
+
 export class NoteEditor {
     private currentNote: Note | null = null;
 
@@ -11,6 +24,7 @@ export class NoteEditor {
         private fontColorInput: HTMLInputElement,
         private onNoteChanged: () => void
     ) {
+        this.populateFontOptions();
         this.attachEventListeners();
     }
 
@@ -25,6 +39,31 @@ export class NoteEditor {
         this.fontColorInput.value = note.fontColor;
 
         this.applyFormatting();
+    }
+
+    clear(): void {
+        this.currentNote = null;
+
+        this.titleInput.value = "";
+        this.bodyInput.value = "";
+        this.fontFamilySelect.value = "Arial";
+        this.fontSizeSelect.value = "16";
+        this.fontColorInput.value = "#000000";
+
+        this.bodyInput.style.fontFamily = "";
+        this.bodyInput.style.fontSize = "";
+        this.bodyInput.style.color = "";
+    }
+
+    private populateFontOptions(): void {
+        fontOptions.forEach(([displayName, cssValue]) => {
+            const option = document.createElement("option");
+
+            option.textContent = displayName;
+            option.value = cssValue;
+
+            this.fontFamilySelect.appendChild(option);
+        });
     }
 
     private applyFormatting(): void {

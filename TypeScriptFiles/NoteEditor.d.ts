@@ -9,6 +9,8 @@ export declare class NoteEditor {
     private currentNote;
     constructor(titleInput: HTMLInputElement, bodyInput: HTMLTextAreaElement, fontFamilySelect: HTMLSelectElement, fontSizeSelect: HTMLSelectElement, fontColorInput: HTMLInputElement, onNoteChanged: () => void);
     openNote(note: Note): void;
+    clear(): void;
+    private populateFontOptions;
     private applyFormatting;
     private attachEventListeners;
 }

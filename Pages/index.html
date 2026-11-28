@@ -27,12 +27,7 @@
             <div id="editorToolbar" role="toolbar">
                 <label class="toolbarControl">
                     <span>Font</span>
-                    <select id="fontFamily">
-                        <option value="Arial">Arial</option>
-                        <option value="Georgia">Georgia</option>
-                        <option value="Verdana">Verdana</option>
-                        <option value="Courier New">Courier New</option>
-                    </select>
+                    <select id="fontFamily"></select>
                 </label>
 
                 <label class="toolbarControl">
@@ -66,7 +61,11 @@
     </main>
 
     <footer>
-        <button id="newNoteBtn">+</button>
+        <button id="deleteNoteBtn" type="button">-</button>
+
+        <button id="newNoteBtn" type="button">+</button>
+
+        <p id="noteStatus" role="status"></p>
     </footer>
 </body>
 </html>
