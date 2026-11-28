@@ -1,7 +1,7 @@
 #contentContainer {
     display: flex;
-    flex-wrap: wrap;
     flex-direction: column;
+    min-height: 90vh;
     background-color: lightgray;
     margin: 25px;
 }
@@ -12,33 +12,98 @@ footer {
 }
 
 #newNoteBtn {
-    border: 2px, dashed rgba(0, 0, 0, 0.3);
-    border-radius: 25%;
-    padding: 5px 10px;
+    align-self: flex-end;
     margin-top: 25px;
+    padding: 5px 10px;
+    border: 2px dashed rgba(0, 0, 0, 0.3);
+    border-radius: 25%;
+    font-size: 1.5rem;
 }
 
 #newNoteBtn:hover {
     cursor: pointer;
+    box-shadow: -5px 5px 15px 0px rgba(0, 0, 0, 0.50);
+    border-radius: 8px;
 }
 
 #noNotesDefault {
     display: flex;
     justify-self: center;
     text-align: center;
-    border: 2px, dashed rgba(0, 0, 0, 0.3);
+    border: 2px dashed rgba(0, 0, 0, 0.3);
     margin: 25px;
 }
 
 #noteEditorAndList {
     display: grid;
-    grid-template-columns: 150px 1fr;
+    grid-template-columns: 220px 1fr;
+    min-height: 500px;
     border: 2px solid black;
+    background-color: white;
 }
 
 #noteList {
-    display: flex;
-    align-items: center;
-    margin-left: 25px;
+    padding: 15px;
     border-right: 2px solid darkgray;
+    overflow-y: auto;
+}
+
+#noteEditor {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#noteTitle {
+    padding: 10px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#noteBody {
+    flex: 1;
+    min-height: 400px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.notePreview {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+    text-align: left;
+    background-color: white;
+    border: 1px solid darkgray;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.notePreview:hover {
+    background-color: #EEEEEE;
+}
+
+.notePreviewTitle {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.notePreviewTitle {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.notePreviewBody {
+    display: block;
+    color: #555555;
+    font-size: 0.9rem;
 }
