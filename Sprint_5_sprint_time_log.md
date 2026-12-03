@@ -33,6 +33,11 @@ The expected minimum amount of time each Sprint for each category is as follows:
 |11/23/2026|   IM   |Continued Working on w3schools tutorial.                           |    00:54    |
 |11/27/2026|   IM   |Added Error Handling to TypeScript Notes Application.              |    02:08    |
 |11/30/2026|   TP   |Tried to fix the rotation issues with the map and user's location. |    01:43    |
+|12/02/2026|   TP   |Worked on Map. Read documentation on Expo as well as the MapView.  |    01:17    |
+|          |        |                                                                   |             |
+|          |        |                                                                   |             |
+|          |        |                                                                   |             |
+|          |        |                                                                   |             |
 |          |        |                                                                   |             |
 
 _Note: Add more rows as needed._
